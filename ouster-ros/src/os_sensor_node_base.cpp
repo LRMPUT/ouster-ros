@@ -13,7 +13,7 @@
 #include <fstream>
 
 namespace sensor = ouster::sensor;
-using ouster_msgs::srv::GetMetadata;
+using ouster_sensor_msgs::srv::GetMetadata;
 using sensor::UDPProfileLidar;
 
 namespace ouster_ros {
@@ -33,7 +33,7 @@ void OusterSensorNodeBase::create_get_metadata_service() {
 void OusterSensorNodeBase::create_metadata_publisher() {
     auto latching_qos = rclcpp::QoS(rclcpp::KeepLast(1));
     latching_qos.reliability(RMW_QOS_POLICY_RELIABILITY_RELIABLE);
-    latching_qos.durability(RMW_QOS_POLICY_DURABILITY_TRANSIENT_LOCAL);
+    latching_qos.durability(RMW_QOS_POLICY_DURABILITY_VOLATILE);
     metadata_pub =
         create_publisher<std_msgs::msg::String>("metadata", latching_qos);
 }
